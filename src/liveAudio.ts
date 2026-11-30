@@ -310,7 +310,7 @@ export class LiveAudio {
                     cache: 'no-store',
                     headers: {
                         pragma: 'no-cache',
-                        'cache-control': 'no-cache'
+                        // no cache-control header because it fails cors
                     }
                 });
                 fetchFinished = true;
