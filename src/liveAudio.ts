@@ -305,7 +305,14 @@ export class LiveAudio {
 
             let res: Response;
             try {
-                res = await fetch(this.src, { signal: abortController.signal });
+                res = await fetch(this.src, {
+                    signal: abortController.signal,
+                    cache: 'no-store',
+                    headers: {
+                        pragma: 'no-cache',
+                        'cache-control': 'no-cache'
+                    }
+                });
                 fetchFinished = true;
             } catch (e) {
                 fetchFinished = true;
